@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sale Admin Portal — VinFast Hà Tĩnh</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1464f4;
+      --accent-soft: #eef4ff;
+      --shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --shadow-hover: 0 8px 20px rgba(20, 100, 244, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 28px;
+      flex: 1;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .group {
+      margin-bottom: 28px;
+    }
+
+    .group-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-arrow {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .card-path {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .error-banner {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 20px 24px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Nội bộ SA</span>
+      <h1 id="portal-title">Sale Admin Portal</h1>
+      <p id="portal-subtitle" class="subtitle"></p>
+    </header>
+    <div id="portal-content"></div>
+  </main>
+  <footer id="portal-footer"></footer>
+
+  <script src="links.js"></script>
+  <script>
+    (function () {
+      var contentEl = document.getElementById("portal-content");
+      var titleEl = document.getElementById("portal-title");
+      var subtitleEl = document.getElementById("portal-subtitle");
+      var footerEl = document.getElementById("portal-footer");
+
+      function showError(message) {
+        var box = document.createElement("div");
+        box.className = "error-banner";
+        box.textContent = message;
+        contentEl.replaceChildren(box);
+      }
+
+      function resolveUrl(baseUrl, path) {
+        if (typeof path !== "string") return null;
+        var trimmed = path.trim();
+        if (!trimmed) return null;
+
+        // Reject unsafe schemes such as javascript: or data:
+        if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+          try {
+            var abs = new URL(trimmed);
+            return abs.protocol === "http:" || abs.protocol === "https:" ? abs.href : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) return null;
+        var cleanBase = baseUrl.trim().replace(/\/+$/, "");
+        var cleanPath = trimmed.replace(/^\/+/, "");
+        try {
+          var combined = new URL(cleanBase + "/" + cleanPath);
+          return combined.protocol === "http:" || combined.protocol === "https:" ? combined.href : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      var cfg = window.PORTAL_CONFIG;
+      if (!cfg || !Array.isArray(cfg.groups)) {
+        showError("Không đọc được cấu hình trong links.js. Vui lòng kiểm tra lại cú pháp file links.js.");
+        return;
+      }
+
+      if (cfg.title) {
+        titleEl.textContent = cfg.title;
+        document.title = cfg.title;
+      }
+      if (cfg.subtitle) {
+        subtitleEl.textContent = cfg.subtitle;
+      }
+      if (cfg.baseUrl) {
+        footerEl.textContent = "Domain gốc: " + cfg.baseUrl;
+      }
+
+      var fragment = document.createDocumentFragment();
+      cfg.groups.forEach(function (group) {
+        if (!group || !Array.isArray(group.items) || group.items.length === 0) return;
+
+        var section = document.createElement("section");
+        section.className = "group";
+
+        if (group.title) {
+          var heading = document.createElement("h2");
+          heading.className = "group-title";
+          heading.textContent = group.title;
+          section.appendChild(heading);
+        }
+
+        var grid = document.createElement("div");
+        grid.className = "grid";
+
+        group.items.forEach(function (item) {
+          if (!item || !item.name) return;
+          var href = resolveUrl(cfg.baseUrl, item.path);
+          if (!href) return;
+
+          var card = document.createElement("a");
+          card.className = "card";
+          card.href = href;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+
+          var top = document.createElement("div");
+          top.className = "card-top";
+
+          var nameEl = document.createElement("h3");
+          nameEl.className = "card-name";
+          nameEl.textContent = item.name;
+
+          var arrowEl = document.createElement("span");
+          arrowEl.className = "card-arrow";
+          arrowEl.setAttribute("aria-hidden", "true");
+          arrowEl.textContent = "↗";
+
+          top.appendChild(nameEl);
+          top.appendChild(arrowEl);
+          card.appendChild(top);
+
+          if (item.desc) {
+            var descEl = document.createElement("p");
+            descEl.className = "card-desc";
+            descEl.textContent = item.desc;
+            card.appendChild(descEl);
+          }
+
+          var pathEl = document.createElement("span");
+          pathEl.className = "card-path";
+          pathEl.textContent = item.path;
+          card.appendChild(pathEl);
+
+          grid.appendChild(card);
+        });
+
+        if (grid.children.length > 0) {
+          section.appendChild(grid);
+          fragment.appendChild(section);
+        }
+      });
+
+      if (fragment.children.length === 0) {
+        showError("Chưa có đường dẫn hợp lệ nào trong links.js.");
+        return;
+      }
+
+      contentEl.replaceChildren(fragment);
+    })();
+  </script>
+</body>
+</html>
