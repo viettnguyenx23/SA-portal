@@ -45,10 +45,10 @@ window.PORTAL_CONFIG = {
           desc: "Tra cứu DMS cũ mã N529"
         },
         {
-          name: "Claim DMS cũ",
+          name: "Claim DMS cũ N508",
           slug: "/claimdmscu",
           path: "https://docs.google.com/spreadsheets/d/14lO7XQTZSnQcxwghvAVxo1HbUNl10v05BSNpw0u5KmY/edit?gid=1913575993#gid=1913575993",
-          desc: "Tra cứu Claim trên DMS cũ"
+          desc: "Tra cứu Claim trên DMS cũ mã N508"
         },
         {
           name: "Claim DMS cũ N529",
