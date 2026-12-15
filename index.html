@@ -222,6 +222,20 @@
         }
       }
 
+      function formatDisplayPath(item, href) {
+        if (typeof item.slug === "string" && item.slug.trim()) {
+          return item.slug.trim();
+        }
+        if (typeof item.path === "string" && !/^https?:\/\//i.test(item.path.trim())) {
+          return item.path.trim();
+        }
+        try {
+          return new URL(href).hostname;
+        } catch (e) {
+          return item.path;
+        }
+      }
+
       var cfg = window.PORTAL_CONFIG;
       if (!cfg || !Array.isArray(cfg.groups)) {
         showError("Không đọc được cấu hình trong links.js. Vui lòng kiểm tra lại cú pháp file links.js.");
@@ -292,7 +306,7 @@
 
           var pathEl = document.createElement("span");
           pathEl.className = "card-path";
-          pathEl.textContent = item.path;
+          pathEl.textContent = formatDisplayPath(item, href);
           card.appendChild(pathEl);
 
           grid.appendChild(card);

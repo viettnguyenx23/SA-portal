@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Đang chuyển hướng...</title>
+</head>
+<body>
+  <p>Đang chuyển hướng... <a id="fallback" href="../">Quay lại Sale Admin Portal</a></p>
+  <script src="../links.js"></script>
+  <script>
+    (function () {
+      var slug = "/claimdmscu";
+      var cfg = window.PORTAL_CONFIG;
+      var target = null;
+      if (cfg && Array.isArray(cfg.groups)) {
+        cfg.groups.some(function (group) {
+          if (!group || !Array.isArray(group.items)) return false;
+          return group.items.some(function (item) {
+            if (item && item.slug === slug && typeof item.path === "string" && /^https?:\/\//i.test(item.path.trim())) {
+              target = item.path.trim();
+              return true;
+            }
+            return false;
+          });
+        });
+      }
+      if (target) {
+        document.getElementById("fallback").href = target;
+        window.location.replace(target);
+      }
+    })();
+  </script>
+</body>
+</html>
