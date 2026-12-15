@@ -5,17 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Sale Admin Portal — VinFast Hà Tĩnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6f9;
+      --navy-950: #071226;
+      --navy-900: #0b1933;
+      --navy-800: #132547;
+      --blue-600: #1464f4;
+      --blue-500: #2575fc;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #1464f4;
-      --accent-soft: #eef4ff;
-      --shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
-      --shadow-hover: 0 8px 20px rgba(20, 100, 244, 0.12);
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 12px 28px -6px rgba(20, 100, 244, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -25,160 +38,548 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      width: 100%;
-      max-width: 920px;
+    /* Hero Header */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(60% 90% at 85% 15%, rgba(20, 100, 244, 0.28) 0%, rgba(20, 100, 244, 0) 70%),
+        radial-gradient(45% 70% at 10% 80%, rgba(37, 117, 252, 0.16) 0%, rgba(37, 117, 252, 0) 70%),
+        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 32px 20px 56px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 36px 20px 28px;
-      flex: 1;
     }
 
-    header {
-      margin-bottom: 28px;
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .badge {
-      display: inline-block;
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(20, 100, 244, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+
+    .brand-eyebrow {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #ffffff;
     }
 
     .subtitle {
-      margin: 0;
-      color: var(--muted);
+      margin: 0 0 22px;
+      color: #94a3b8;
       font-size: 15px;
+      max-width: 600px;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      max-width: 460px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 68px 0 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.55);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-input:focus {
+      border-color: #60a5fa;
+      background: rgba(15, 23, 42, 0.8);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Main Content */
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: -24px auto 0;
+      padding: 0 20px 36px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
     }
 
     .group {
-      margin-bottom: 28px;
+      margin-bottom: 30px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-600);
+    }
+
+    .group[data-tone="archive"] .group-dot {
+      background: #94a3b8;
     }
 
     .group-title {
-      margin: 0 0 12px;
-      font-size: 13px;
+      margin: 0;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
     }
 
+    .group-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Grids */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     }
 
+    .group[data-tone="primary"] .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Cards */
     .card {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      padding: 18px;
+      gap: 14px;
+      padding: 20px 22px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       text-decoration: none;
       color: inherit;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .group[data-tone="primary"] .card {
+      padding: 22px 24px;
+      border-top: 3px solid var(--blue-600);
     }
 
     .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+      transform: translateY(-3px);
+      border-color: var(--blue-600);
       box-shadow: var(--shadow-hover);
     }
 
+    .group[data-tone="archive"] .card:hover {
+      background: var(--surface-muted);
+      border-color: #94a3b8;
+    }
+
     .card:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 2px solid var(--blue-600);
       outline-offset: 2px;
     }
 
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .card-name {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
+    .card-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .group[data-tone="archive"] .card-icon {
+      width: 38px;
+      height: 38px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+    }
+
+    .group[data-tone="archive"] .card-badge {
+      background: #f1f5f9;
+      color: var(--muted);
     }
 
     .card-arrow {
-      font-size: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
       font-weight: 600;
-      color: var(--accent);
-      flex-shrink: 0;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .card:hover .card-arrow {
+      transform: translate(2px, -2px);
+      background: var(--blue-50);
+      color: var(--blue-600);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .group[data-tone="archive"] .card-name {
+      font-size: 16.5px;
     }
 
     .card-desc {
       margin: 0;
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--text-secondary);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
     }
 
     .card-path {
-      display: inline-block;
-      align-self: flex-start;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
+      font-weight: 500;
+      color: var(--blue-600);
+      background: var(--blue-50);
+      padding: 3px 9px;
       border-radius: 6px;
       word-break: break-all;
     }
 
+    .group[data-tone="archive"] .card-path {
+      color: var(--text-secondary);
+      background: #f1f5f9;
+    }
+
+    .card-action {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Empty & Error States */
+    .empty-state,
     .error-banner {
-      padding: 16px 18px;
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .error-banner {
       background: #fef2f2;
-      border: 1px solid #fecaca;
+      border-color: #fecaca;
       color: #991b1b;
-      font-size: 14px;
+    }
+
+    .empty-btn {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-btn:hover {
+      border-color: var(--blue-600);
+      color: var(--blue-600);
     }
 
     footer {
       text-align: center;
-      padding: 16px 20px 24px;
+      padding: 16px 20px 28px;
       font-size: 12.5px;
       color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 24px 16px 46px;
+      }
+
+      .container {
+        padding: 0 16px 28px;
+      }
+
+      .group[data-tone="primary"] .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-kbd {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .card-arrow,
+      .search-input {
+        transition: none;
+      }
+
+      .card:hover,
+      .card:hover .card-arrow {
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <span class="badge">Nội bộ SA</span>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-bar">
+        <div class="brand-left">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5l8 14L20 5" />
+              <path d="M8.5 5l3.5 6.2L15.5 5" />
+            </svg>
+          </span>
+          <span class="brand-eyebrow">VinFast Hà Tĩnh</span>
+        </div>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="portal-count">Nội bộ SA</span>
+        </span>
+      </div>
+
       <h1 id="portal-title">Sale Admin Portal</h1>
       <p id="portal-subtitle" class="subtitle"></p>
-    </header>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </span>
+        <input id="search-input" class="search-input" type="search" placeholder="Tìm nhanh hệ thống (vd: DMS, Claim, N508)..." aria-label="Tìm kiếm hệ thống">
+        <span id="search-kbd" class="search-kbd">/</span>
+        <button id="search-clear" class="search-clear" type="button" aria-label="Xóa từ khóa">×</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
     <div id="portal-content"></div>
   </main>
+
   <footer id="portal-footer"></footer>
 
   <script src="links.js"></script>
@@ -187,7 +588,18 @@
       var contentEl = document.getElementById("portal-content");
       var titleEl = document.getElementById("portal-title");
       var subtitleEl = document.getElementById("portal-subtitle");
+      var countEl = document.getElementById("portal-count");
       var footerEl = document.getElementById("portal-footer");
+      var searchInput = document.getElementById("search-input");
+      var searchKbd = document.getElementById("search-kbd");
+      var searchClear = document.getElementById("search-clear");
+
+      var ICONS = {
+        dms: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+        claim: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        archive: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+        sheet: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>'
+      };
 
       function showError(message) {
         var box = document.createElement("div");
@@ -201,7 +613,6 @@
         var trimmed = path.trim();
         if (!trimmed) return null;
 
-        // Reject unsafe schemes such as javascript: or data:
         if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
           try {
             var abs = new URL(trimmed);
@@ -236,6 +647,16 @@
         }
       }
 
+      function getIconSvg(item, tone) {
+        var key = ((item.name || "") + " " + (item.slug || "")).toLowerCase();
+        if (tone === "archive" || key.indexOf("cũ") !== -1 || key.indexOf("cu") !== -1) {
+          return ICONS.archive;
+        }
+        if (key.indexOf("claim") !== -1) return ICONS.claim;
+        if (key.indexOf("dms") !== -1) return ICONS.dms;
+        return ICONS.sheet;
+      }
+
       var cfg = window.PORTAL_CONFIG;
       if (!cfg || !Array.isArray(cfg.groups)) {
         showError("Không đọc được cấu hình trong links.js. Vui lòng kiểm tra lại cú pháp file links.js.");
@@ -244,86 +665,207 @@
 
       if (cfg.title) {
         titleEl.textContent = cfg.title;
-        document.title = cfg.title;
+        document.title = cfg.title + " — VinFast Hà Tĩnh";
       }
       if (cfg.subtitle) {
         subtitleEl.textContent = cfg.subtitle;
       }
       if (cfg.baseUrl) {
-        footerEl.textContent = "Domain gốc: " + cfg.baseUrl;
+        footerEl.textContent = cfg.baseUrl + "  •  Nhấn phím / để tìm nhanh";
       }
 
-      var fragment = document.createDocumentFragment();
-      cfg.groups.forEach(function (group) {
-        if (!group || !Array.isArray(group.items) || group.items.length === 0) return;
+      var totalItems = 0;
+      cfg.groups.forEach(function (g) {
+        if (g && Array.isArray(g.items)) totalItems += g.items.length;
+      });
+      countEl.textContent = "Nội bộ SA • " + totalItems + " hệ thống";
 
-        var section = document.createElement("section");
-        section.className = "group";
+      function renderGroups(query) {
+        var q = (query || "").trim().toLowerCase();
+        var fragment = document.createDocumentFragment();
 
-        if (group.title) {
-          var heading = document.createElement("h2");
-          heading.className = "group-title";
-          heading.textContent = group.title;
-          section.appendChild(heading);
-        }
+        cfg.groups.forEach(function (group) {
+          if (!group || !Array.isArray(group.items) || group.items.length === 0) return;
 
-        var grid = document.createElement("div");
-        grid.className = "grid";
+          var tone = group.tone === "archive" ? "archive" : "primary";
+          var matched = group.items.filter(function (item) {
+            if (!item || !item.name) return false;
+            if (!q) return true;
+            var hay = [item.name, item.desc || "", item.slug || "", item.path || ""].join(" ").toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
 
-        group.items.forEach(function (item) {
-          if (!item || !item.name) return;
-          var href = resolveUrl(cfg.baseUrl, item.path);
-          if (!href) return;
+          if (matched.length === 0) return;
 
-          var card = document.createElement("a");
-          card.className = "card";
-          card.href = href;
-          card.target = "_blank";
-          card.rel = "noopener noreferrer";
+          var section = document.createElement("section");
+          section.className = "group";
+          section.setAttribute("data-tone", tone);
 
-          var top = document.createElement("div");
-          top.className = "card-top";
+          var header = document.createElement("div");
+          header.className = "group-header";
 
-          var nameEl = document.createElement("h3");
-          nameEl.className = "card-name";
-          nameEl.textContent = item.name;
+          var titleWrap = document.createElement("div");
+          titleWrap.className = "group-title-wrap";
 
-          var arrowEl = document.createElement("span");
-          arrowEl.className = "card-arrow";
-          arrowEl.setAttribute("aria-hidden", "true");
-          arrowEl.textContent = "↗";
+          var dot = document.createElement("span");
+          dot.className = "group-dot";
+          dot.setAttribute("aria-hidden", "true");
+          titleWrap.appendChild(dot);
 
-          top.appendChild(nameEl);
-          top.appendChild(arrowEl);
-          card.appendChild(top);
-
-          if (item.desc) {
-            var descEl = document.createElement("p");
-            descEl.className = "card-desc";
-            descEl.textContent = item.desc;
-            card.appendChild(descEl);
+          if (group.title) {
+            var heading = document.createElement("h2");
+            heading.className = "group-title";
+            heading.textContent = group.title;
+            titleWrap.appendChild(heading);
           }
 
-          var pathEl = document.createElement("span");
-          pathEl.className = "card-path";
-          pathEl.textContent = formatDisplayPath(item, href);
-          card.appendChild(pathEl);
+          var countPill = document.createElement("span");
+          countPill.className = "group-count";
+          countPill.textContent = matched.length + " mục";
 
-          grid.appendChild(card);
+          header.appendChild(titleWrap);
+          header.appendChild(countPill);
+          section.appendChild(header);
+
+          var grid = document.createElement("div");
+          grid.className = "grid";
+
+          matched.forEach(function (item) {
+            var href = resolveUrl(cfg.baseUrl, item.path);
+            if (!href) return;
+
+            var card = document.createElement("a");
+            card.className = "card";
+            card.href = href;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+
+            var top = document.createElement("div");
+            top.className = "card-top";
+
+            var topLeft = document.createElement("div");
+            topLeft.className = "card-top-left";
+
+            var iconBox = document.createElement("span");
+            iconBox.className = "card-icon";
+            iconBox.setAttribute("aria-hidden", "true");
+            iconBox.innerHTML = getIconSvg(item, tone);
+
+            var badge = document.createElement("span");
+            badge.className = "card-badge";
+            badge.textContent = tone === "archive" ? "Lưu trữ" : "Đang hoạt động";
+
+            topLeft.appendChild(iconBox);
+            topLeft.appendChild(badge);
+
+            var arrowEl = document.createElement("span");
+            arrowEl.className = "card-arrow";
+            arrowEl.setAttribute("aria-hidden", "true");
+            arrowEl.textContent = "↗";
+
+            top.appendChild(topLeft);
+            top.appendChild(arrowEl);
+            card.appendChild(top);
+
+            var body = document.createElement("div");
+            body.className = "card-body";
+
+            var nameEl = document.createElement("h3");
+            nameEl.className = "card-name";
+            nameEl.textContent = item.name;
+            body.appendChild(nameEl);
+
+            if (item.desc) {
+              var descEl = document.createElement("p");
+              descEl.className = "card-desc";
+              descEl.textContent = item.desc;
+              body.appendChild(descEl);
+            }
+            card.appendChild(body);
+
+            var cardFooter = document.createElement("div");
+            cardFooter.className = "card-footer";
+
+            var pathEl = document.createElement("span");
+            pathEl.className = "card-path";
+            pathEl.textContent = formatDisplayPath(item, href);
+
+            var actionEl = document.createElement("span");
+            actionEl.className = "card-action";
+            actionEl.textContent = "Mở trang tính";
+
+            cardFooter.appendChild(pathEl);
+            cardFooter.appendChild(actionEl);
+            card.appendChild(cardFooter);
+
+            grid.appendChild(card);
+          });
+
+          if (grid.children.length > 0) {
+            section.appendChild(grid);
+            fragment.appendChild(section);
+          }
         });
 
-        if (grid.children.length > 0) {
-          section.appendChild(grid);
-          fragment.appendChild(section);
+        if (fragment.children.length === 0) {
+          if (q) {
+            var empty = document.createElement("div");
+            empty.className = "empty-state";
+            var msg = document.createElement("div");
+            msg.textContent = 'Không tìm thấy hệ thống nào khớp với "' + query.trim() + '".';
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "empty-btn";
+            btn.textContent = "Xóa từ khóa";
+            btn.addEventListener("click", function () {
+              searchInput.value = "";
+              syncSearchUi();
+              renderGroups("");
+              searchInput.focus();
+            });
+            empty.appendChild(msg);
+            empty.appendChild(btn);
+            contentEl.replaceChildren(empty);
+          } else {
+            showError("Chưa có đường dẫn hợp lệ nào trong links.js.");
+          }
+          return;
+        }
+
+        contentEl.replaceChildren(fragment);
+      }
+
+      function syncSearchUi() {
+        var hasValue = searchInput.value.length > 0;
+        searchClear.classList.toggle("visible", hasValue);
+        searchKbd.style.display = hasValue ? "none" : "";
+      }
+
+      searchInput.addEventListener("input", function () {
+        syncSearchUi();
+        renderGroups(searchInput.value);
+      });
+
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        syncSearchUi();
+        renderGroups("");
+        searchInput.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchInput) {
+          searchInput.value = "";
+          syncSearchUi();
+          renderGroups("");
+          searchInput.blur();
         }
       });
 
-      if (fragment.children.length === 0) {
-        showError("Chưa có đường dẫn hợp lệ nào trong links.js.");
-        return;
-      }
-
-      contentEl.replaceChildren(fragment);
+      renderGroups("");
     })();
   </script>
 </body>

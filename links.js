@@ -12,6 +12,7 @@ window.PORTAL_CONFIG = {
   groups: [
     {
       title: "Hệ thống hiện tại",
+      tone: "primary",
       items: [
         {
           name: "DMS",
@@ -29,6 +30,7 @@ window.PORTAL_CONFIG = {
     },
     {
       title: "Hệ thống cũ",
+      tone: "archive",
       items: [
         {
           name: "DMS cũ N508",
