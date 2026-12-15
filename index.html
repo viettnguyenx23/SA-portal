@@ -594,7 +594,6 @@
 
   <footer id="portal-footer"></footer>
 
-  <script src="links.js"></script>
   <script>
     (function () {
       var contentEl = document.getElementById("portal-content");
@@ -669,215 +668,225 @@
         return ICONS.sheet;
       }
 
-      var cfg = window.PORTAL_CONFIG;
-      if (!cfg || !Array.isArray(cfg.groups)) {
-        showError("Không đọc được cấu hình trong links.js. Vui lòng kiểm tra lại cú pháp file links.js.");
-        return;
-      }
-
-      if (cfg.title) {
-        titleEl.textContent = cfg.title;
-        document.title = cfg.title + " — VinFast Bình Thủy Hà Tĩnh";
-      }
-      if (cfg.subtitle) {
-        subtitleEl.textContent = cfg.subtitle;
-      }
-      if (cfg.baseUrl) {
-        footerEl.textContent = cfg.baseUrl + "  •  Nhấn phím / để tìm nhanh";
-      }
-
-      var totalItems = 0;
-      cfg.groups.forEach(function (g) {
-        if (g && Array.isArray(g.items)) totalItems += g.items.length;
-      });
-      countEl.textContent = "Nội bộ SA • " + totalItems + " hệ thống";
-
-      function renderGroups(query) {
-        var q = (query || "").trim().toLowerCase();
-        var fragment = document.createDocumentFragment();
-
-        cfg.groups.forEach(function (group) {
-          if (!group || !Array.isArray(group.items) || group.items.length === 0) return;
-
-          var tone = group.tone === "archive" ? "archive" : "primary";
-          var matched = group.items.filter(function (item) {
-            if (!item || !item.name) return false;
-            if (!q) return true;
-            var hay = [item.name, item.desc || "", item.slug || "", item.path || ""].join(" ").toLowerCase();
-            return hay.indexOf(q) !== -1;
-          });
-
-          if (matched.length === 0) return;
-
-          var section = document.createElement("section");
-          section.className = "group";
-          section.setAttribute("data-tone", tone);
-
-          var header = document.createElement("div");
-          header.className = "group-header";
-
-          var titleWrap = document.createElement("div");
-          titleWrap.className = "group-title-wrap";
-
-          var dot = document.createElement("span");
-          dot.className = "group-dot";
-          dot.setAttribute("aria-hidden", "true");
-          titleWrap.appendChild(dot);
-
-          if (group.title) {
-            var heading = document.createElement("h2");
-            heading.className = "group-title";
-            heading.textContent = group.title;
-            titleWrap.appendChild(heading);
-          }
-
-          var countPill = document.createElement("span");
-          countPill.className = "group-count";
-          countPill.textContent = matched.length + " mục";
-
-          header.appendChild(titleWrap);
-          header.appendChild(countPill);
-          section.appendChild(header);
-
-          var grid = document.createElement("div");
-          grid.className = "grid";
-
-          matched.forEach(function (item) {
-            var href = resolveUrl(cfg.baseUrl, item.path);
-            if (!href) return;
-
-            var card = document.createElement("a");
-            card.className = "card";
-            card.href = href;
-            card.target = "_blank";
-            card.rel = "noopener noreferrer";
-
-            var top = document.createElement("div");
-            top.className = "card-top";
-
-            var topLeft = document.createElement("div");
-            topLeft.className = "card-top-left";
-
-            var iconBox = document.createElement("span");
-            iconBox.className = "card-icon";
-            iconBox.setAttribute("aria-hidden", "true");
-            iconBox.innerHTML = getIconSvg(item, tone);
-
-            var badge = document.createElement("span");
-            badge.className = "card-badge";
-            badge.textContent = tone === "archive" ? "Lưu trữ" : "Đang hoạt động";
-
-            topLeft.appendChild(iconBox);
-            topLeft.appendChild(badge);
-
-            var arrowEl = document.createElement("span");
-            arrowEl.className = "card-arrow";
-            arrowEl.setAttribute("aria-hidden", "true");
-            arrowEl.textContent = "↗";
-
-            top.appendChild(topLeft);
-            top.appendChild(arrowEl);
-            card.appendChild(top);
-
-            var body = document.createElement("div");
-            body.className = "card-body";
-
-            var nameEl = document.createElement("h3");
-            nameEl.className = "card-name";
-            nameEl.textContent = item.name;
-            body.appendChild(nameEl);
-
-            if (item.desc) {
-              var descEl = document.createElement("p");
-              descEl.className = "card-desc";
-              descEl.textContent = item.desc;
-              body.appendChild(descEl);
-            }
-            card.appendChild(body);
-
-            var cardFooter = document.createElement("div");
-            cardFooter.className = "card-footer";
-
-            var pathEl = document.createElement("span");
-            pathEl.className = "card-path";
-            pathEl.textContent = formatDisplayPath(item, href);
-
-            var actionEl = document.createElement("span");
-            actionEl.className = "card-action";
-            actionEl.textContent = "Mở trang tính";
-
-            cardFooter.appendChild(pathEl);
-            cardFooter.appendChild(actionEl);
-            card.appendChild(cardFooter);
-
-            grid.appendChild(card);
-          });
-
-          if (grid.children.length > 0) {
-            section.appendChild(grid);
-            fragment.appendChild(section);
-          }
-        });
-
-        if (fragment.children.length === 0) {
-          if (q) {
-            var empty = document.createElement("div");
-            empty.className = "empty-state";
-            var msg = document.createElement("div");
-            msg.textContent = 'Không tìm thấy hệ thống nào khớp với "' + query.trim() + '".';
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "empty-btn";
-            btn.textContent = "Xóa từ khóa";
-            btn.addEventListener("click", function () {
-              searchInput.value = "";
-              syncSearchUi();
-              renderGroups("");
-              searchInput.focus();
-            });
-            empty.appendChild(msg);
-            empty.appendChild(btn);
-            contentEl.replaceChildren(empty);
-          } else {
-            showError("Chưa có đường dẫn hợp lệ nào trong links.js.");
-          }
+      function initPortal() {
+        var cfg = window.PORTAL_CONFIG;
+        if (!cfg || !Array.isArray(cfg.groups)) {
+          showError("Không đọc được cấu hình trong links.js. Vui lòng kiểm tra lại cú pháp file links.js.");
           return;
         }
 
-        contentEl.replaceChildren(fragment);
-      }
+        if (cfg.title) {
+          titleEl.textContent = cfg.title;
+          document.title = cfg.title + " — VinFast Bình Thủy Hà Tĩnh";
+        }
+        if (cfg.subtitle) {
+          subtitleEl.textContent = cfg.subtitle;
+        }
+        if (cfg.baseUrl) {
+          footerEl.textContent = cfg.baseUrl + "  •  Nhấn phím / để tìm nhanh";
+        }
 
-      function syncSearchUi() {
-        var hasValue = searchInput.value.length > 0;
-        searchClear.classList.toggle("visible", hasValue);
-        searchKbd.style.display = hasValue ? "none" : "";
-      }
+        var totalItems = 0;
+        cfg.groups.forEach(function (g) {
+          if (g && Array.isArray(g.items)) totalItems += g.items.length;
+        });
+        countEl.textContent = "Nội bộ SA • " + totalItems + " hệ thống";
 
-      searchInput.addEventListener("input", function () {
-        syncSearchUi();
-        renderGroups(searchInput.value);
-      });
+        function renderGroups(query) {
+          var q = (query || "").trim().toLowerCase();
+          var fragment = document.createDocumentFragment();
 
-      searchClear.addEventListener("click", function () {
-        searchInput.value = "";
-        syncSearchUi();
-        renderGroups("");
-        searchInput.focus();
-      });
+          cfg.groups.forEach(function (group) {
+            if (!group || !Array.isArray(group.items) || group.items.length === 0) return;
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          e.preventDefault();
-          searchInput.focus();
-        } else if (e.key === "Escape" && document.activeElement === searchInput) {
+            var tone = group.tone === "archive" ? "archive" : "primary";
+            var matched = group.items.filter(function (item) {
+              if (!item || !item.name) return false;
+              if (!q) return true;
+              var hay = [item.name, item.desc || "", item.slug || "", item.path || ""].join(" ").toLowerCase();
+              return hay.indexOf(q) !== -1;
+            });
+
+            if (matched.length === 0) return;
+
+            var section = document.createElement("section");
+            section.className = "group";
+            section.setAttribute("data-tone", tone);
+
+            var header = document.createElement("div");
+            header.className = "group-header";
+
+            var titleWrap = document.createElement("div");
+            titleWrap.className = "group-title-wrap";
+
+            var dot = document.createElement("span");
+            dot.className = "group-dot";
+            dot.setAttribute("aria-hidden", "true");
+            titleWrap.appendChild(dot);
+
+            if (group.title) {
+              var heading = document.createElement("h2");
+              heading.className = "group-title";
+              heading.textContent = group.title;
+              titleWrap.appendChild(heading);
+            }
+
+            var countPill = document.createElement("span");
+            countPill.className = "group-count";
+            countPill.textContent = matched.length + " mục";
+
+            header.appendChild(titleWrap);
+            header.appendChild(countPill);
+            section.appendChild(header);
+
+            var grid = document.createElement("div");
+            grid.className = "grid";
+
+            matched.forEach(function (item) {
+              var href = resolveUrl(cfg.baseUrl, item.path);
+              if (!href) return;
+
+              var card = document.createElement("a");
+              card.className = "card";
+              card.href = href;
+              card.target = "_blank";
+              card.rel = "noopener noreferrer";
+
+              var top = document.createElement("div");
+              top.className = "card-top";
+
+              var topLeft = document.createElement("div");
+              topLeft.className = "card-top-left";
+
+              var iconBox = document.createElement("span");
+              iconBox.className = "card-icon";
+              iconBox.setAttribute("aria-hidden", "true");
+              iconBox.innerHTML = getIconSvg(item, tone);
+
+              var badge = document.createElement("span");
+              badge.className = "card-badge";
+              badge.textContent = tone === "archive" ? "Lưu trữ" : "Đang hoạt động";
+
+              topLeft.appendChild(iconBox);
+              topLeft.appendChild(badge);
+
+              var arrowEl = document.createElement("span");
+              arrowEl.className = "card-arrow";
+              arrowEl.setAttribute("aria-hidden", "true");
+              arrowEl.textContent = "↗";
+
+              top.appendChild(topLeft);
+              top.appendChild(arrowEl);
+              card.appendChild(top);
+
+              var body = document.createElement("div");
+              body.className = "card-body";
+
+              var nameEl = document.createElement("h3");
+              nameEl.className = "card-name";
+              nameEl.textContent = item.name;
+              body.appendChild(nameEl);
+
+              if (item.desc) {
+                var descEl = document.createElement("p");
+                descEl.className = "card-desc";
+                descEl.textContent = item.desc;
+                body.appendChild(descEl);
+              }
+              card.appendChild(body);
+
+              var cardFooter = document.createElement("div");
+              cardFooter.className = "card-footer";
+
+              var pathEl = document.createElement("span");
+              pathEl.className = "card-path";
+              pathEl.textContent = formatDisplayPath(item, href);
+
+              var actionEl = document.createElement("span");
+              actionEl.className = "card-action";
+              actionEl.textContent = "Mở trang tính";
+
+              cardFooter.appendChild(pathEl);
+              cardFooter.appendChild(actionEl);
+              card.appendChild(cardFooter);
+
+              grid.appendChild(card);
+            });
+
+            if (grid.children.length > 0) {
+              section.appendChild(grid);
+              fragment.appendChild(section);
+            }
+          });
+
+          if (fragment.children.length === 0) {
+            if (q) {
+              var empty = document.createElement("div");
+              empty.className = "empty-state";
+              var msg = document.createElement("div");
+              msg.textContent = 'Không tìm thấy hệ thống nào khớp với "' + query.trim() + '".';
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "empty-btn";
+              btn.textContent = "Xóa từ khóa";
+              btn.addEventListener("click", function () {
+                searchInput.value = "";
+                syncSearchUi();
+                renderGroups("");
+                searchInput.focus();
+              });
+              empty.appendChild(msg);
+              empty.appendChild(btn);
+              contentEl.replaceChildren(empty);
+            } else {
+              showError("Chưa có đường dẫn hợp lệ nào trong links.js.");
+            }
+            return;
+          }
+
+          contentEl.replaceChildren(fragment);
+        }
+
+        function syncSearchUi() {
+          var hasValue = searchInput.value.length > 0;
+          searchClear.classList.toggle("visible", hasValue);
+          searchKbd.style.display = hasValue ? "none" : "";
+        }
+
+        searchInput.addEventListener("input", function () {
+          syncSearchUi();
+          renderGroups(searchInput.value);
+        });
+
+        searchClear.addEventListener("click", function () {
           searchInput.value = "";
           syncSearchUi();
           renderGroups("");
-          searchInput.blur();
-        }
-      });
+          searchInput.focus();
+        });
 
-      renderGroups("");
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            searchInput.focus();
+          } else if (e.key === "Escape" && document.activeElement === searchInput) {
+            searchInput.value = "";
+            syncSearchUi();
+            renderGroups("");
+            searchInput.blur();
+          }
+        });
+
+        renderGroups("");
+      }
+
+      var script = document.createElement("script");
+      script.src = "links.js?t=" + Math.floor(Date.now() / 60000);
+      script.onload = initPortal;
+      script.onerror = function () {
+        showError("Không tải được file links.js. Vui lòng thử tải lại trang.");
+      };
+      document.head.appendChild(script);
     })();
   </script>
 </body>
