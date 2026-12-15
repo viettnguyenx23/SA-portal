@@ -49,6 +49,12 @@ window.PORTAL_CONFIG = {
           slug: "/claimdmscu",
           path: "https://docs.google.com/spreadsheets/d/14lO7XQTZSnQcxwghvAVxo1HbUNl10v05BSNpw0u5KmY/edit?gid=1913575993#gid=1913575993",
           desc: "Tra cứu Claim trên DMS cũ"
+        },
+        {
+          name: "Claim DMS cũ N529",
+          slug: "/claimdmscuN529",
+          path: "https://docs.google.com/spreadsheets/d/1UP4vKTTSOD9AawOY85bpFUcf2xjZ-CRI3TfINeqT0xs/edit?gid=129104083#gid=129104083",
+          desc: "Tra cứu Claim trên DMS cũ mã N529"
         }
       ]
     }
