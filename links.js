@@ -33,16 +33,16 @@ window.PORTAL_CONFIG = {
       tone: "archive",
       items: [
         {
-          name: "DMS cũ N508",
+          name: "VSO DMS cũ N508",
           slug: "/dmscuN508",
           path: "https://docs.google.com/spreadsheets/d/16CvV83I-6EHH2UGk-25aaZJSr317vsUd9j8Tuty6GtM/edit?gid=1392388858#gid=1392388858",
-          desc: "Tra cứu DMS cũ mã N508"
+          desc: "Tra cứu VSO DMS cũ mã N508"
         },
         {
-          name: "DMS cũ N529",
+          name: "VSO DMS cũ N529",
           slug: "/dmscuN529",
           path: "https://docs.google.com/spreadsheets/d/1Jm7xzVgkA6oeYoR3ZYCceff49FYlLkEW-NSYAYaIKkA/edit?gid=348891491#gid=348891491",
-          desc: "Tra cứu DMS cũ mã N529"
+          desc: "Tra cứu VSO DMS cũ mã N529"
         },
         {
           name: "Claim DMS cũ N508",
