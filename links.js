@@ -7,7 +7,7 @@
 
 window.PORTAL_CONFIG = {
   title: "Sale Admin Portal",
-  subtitle: "VinFast Hà Tĩnh — Danh mục đường dẫn nội bộ",
+  subtitle: "VinFast Bình Thủy Hà Tĩnh — Danh mục đường dẫn nội bộ",
   baseUrl: "https://saleadmin.vinfasthatinh.com.vn",
   groups: [
     {
