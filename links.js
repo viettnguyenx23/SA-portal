@@ -15,10 +15,10 @@ window.PORTAL_CONFIG = {
       tone: "primary",
       items: [
         {
-          name: "DMS",
+          name: "VSO",
           slug: "/dms",
           path: "https://docs.google.com/spreadsheets/d/1wUhH1mRGGiU1LUwgbEyNsAAlu-TN_YDgdy6gxo44b04/edit?gid=915315403#gid=915315403",
-          desc: "Truy cập hệ thống DMS hiện tại"
+          desc: "Truy cập hệ thống VSO hiện tại"
         },
         {
           name: "Claim",
