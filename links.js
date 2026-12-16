@@ -18,13 +18,13 @@ window.PORTAL_CONFIG = {
           name: "VSO",
           slug: "/dms",
           path: "https://docs.google.com/spreadsheets/d/1wUhH1mRGGiU1LUwgbEyNsAAlu-TN_YDgdy6gxo44b04/edit?gid=915315403#gid=915315403",
-          desc: "Truy cập hệ thống VSO hiện tại"
+          desc: "Truy cập VSO hệ thống DMS hiện tại"
         },
         {
           name: "Claim",
           slug: "/claim",
           path: "https://docs.google.com/spreadsheets/d/1_xhv7RsSyPonRJOEeMXZY3IjzJfLddaOaCUKvK9PTcE/edit?gid=379500702#gid=379500702",
-          desc: "Truy cập hệ thống Claim hiện tại"
+          desc: "Truy cập Claim hệ thống DMS hiện tại"
         }
       ]
     },
